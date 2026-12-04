@@ -11,13 +11,14 @@ import { DrinkOptionManagement } from "@/components/admin/DrinkOptionManagement"
 import { UserManagement } from "@/components/admin/UserManagement";
 import { OrdersReportSection } from "@/components/admin/OrdersReportSection";
 import { TicketSettings } from "@/components/admin/TicketSettings";
+import { ServiceSettings } from "@/components/admin/ServiceSettings";
 
 /**
  * Manage is a rail of five workspaces rather than one long scroll — the
  * canvas' Manage screen. The rail collapses to a scrolling pill row on phones.
  */
 
-type TabId = "products" | "options" | "tickets" | "users" | "reports";
+type TabId = "products" | "options" | "tickets" | "service" | "users" | "reports";
 
 const TABS: { id: TabId; labelKey: MessageKey; tipKey: MessageKey }[] = [
   {
@@ -34,6 +35,11 @@ const TABS: { id: TabId; labelKey: MessageKey; tipKey: MessageKey }[] = [
     id: "tickets",
     labelKey: "manage.tab.tickets",
     tipKey: "manage.tab.ticketsTip",
+  },
+  {
+    id: "service",
+    labelKey: "manage.tab.service",
+    tipKey: "manage.tab.serviceTip",
   },
   { id: "users", labelKey: "manage.tab.users", tipKey: "manage.tab.usersTip" },
   {
@@ -80,6 +86,7 @@ export function ManageTabs() {
       products: products.length,
       options: optionCount,
       tickets: null,
+      service: null,
       users: userCount,
       reports: null,
     }),
@@ -122,6 +129,7 @@ export function ManageTabs() {
         {tab === "products" && <ProductTable />}
         {tab === "options" && <DrinkOptionManagement />}
         {tab === "tickets" && <TicketSettings />}
+        {tab === "service" && <ServiceSettings />}
         {tab === "users" && <UserManagement />}
         {tab === "reports" && <OrdersReportSection />}
       </div>

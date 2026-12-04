@@ -19,7 +19,8 @@
       "en": "Nothing ready yet.",
       "lt": "Kol kas nieko nėra paruošta.",
       "ru": "Пока ничего не готово."
-    }
+    },
+    "moreWaiting": { "en": "+{count} more", "lt": "+{count} daugiau", "ru": "+{count} ещё" }
   },
   "queue": {
     "inQueue": {

@@ -35,6 +35,8 @@
       "lt": "Ką rodo baristai spausdinamas čekis",
       "ru": "Что печатается в чеке для баристы"
     },
+    "service": { "en": "Service", "lt": "Aptarnavimas", "ru": "Обслуживание" },
+    "serviceTip": { "en": "Closing reminders and pickup", "lt": "Uždarymo priminimai ir atsiėmimas", "ru": "Напоминания о закрытии и выдача" },
     "users": {
       "en": "People",
       "lt": "Žmonės",
@@ -1470,5 +1472,23 @@
       "lt": "Nepavyko įkelti čekių nustatymų",
       "ru": "Не удалось загрузить настройки чеков"
     }
+  },
+  "service": {
+    "title": { "en": "Service", "lt": "Aptarnavimas", "ru": "Обслуживание" },
+    "subtitle": { "en": "Reminders for the counter, and how long ready orders stay on the board.", "lt": "Priminimai prekystaliui ir kiek laiko paruošti užsakymai lieka ekrane.", "ru": "Напоминания для кассы и сколько готовые заказы остаются на табло." },
+    "remindersTitle": { "en": "Closing reminders", "lt": "Uždarymo priminimai", "ru": "Напоминания о закрытии" },
+    "remindersHint": { "en": "At these times every terminal shows “The café is closing”.", "lt": "Šiuo metu visi terminalai parodo „Kavinė užsidaro“.", "ru": "В это время все терминалы показывают «Кафе закрывается»." },
+    "noReminders": { "en": "No reminders.", "lt": "Priminimų nėra.", "ru": "Напоминаний нет." },
+    "addTime": { "en": "Add", "lt": "Pridėti", "ru": "Добавить" },
+    "removeTime": { "en": "Remove {time}", "lt": "Pašalinti {time}", "ru": "Удалить {time}" },
+    "timePlaceholder": { "en": "HH:MM", "lt": "VV:MM", "ru": "ЧЧ:ММ" },
+    "invalidTime": { "en": "Enter a time like 09:50.", "lt": "Įveskite laiką, pvz., 09:50.", "ru": "Введите время, например 09:50." },
+    "autoCompleteTitle": { "en": "Picked up automatically", "lt": "Atsiimta automatiškai", "ru": "Выдано автоматически" },
+    "autoCompleteHint": { "en": "A ready order leaves the board on its own after this long, so nobody has to mark it picked up.", "lt": "Paruoštas užsakymas pats dingsta iš ekrano po tiek laiko, todėl niekam nereikia žymėti, kad jis atsiimtas.", "ru": "Готовый заказ сам исчезает с табло через это время, поэтому никому не нужно отмечать выдачу." },
+    "minutes": { "en": "{count} min", "lt": "{count} min.", "ru": "{count} мин" },
+    "off": { "en": "Off", "lt": "Išjungta", "ru": "Выключено" },
+    "saved": { "en": "Service settings saved", "lt": "Aptarnavimo nustatymai išsaugoti", "ru": "Настройки обслуживания сохранены" },
+    "saveFailed": { "en": "Couldn't save the service settings", "lt": "Nepavyko išsaugoti aptarnavimo nustatymų", "ru": "Не удалось сохранить настройки обслуживания" },
+    "loadFailed": { "en": "Couldn't load the service settings", "lt": "Nepavyko įkelti aptarnavimo nustatymų", "ru": "Не удалось загрузить настройки обслуживания" }
   }
 }

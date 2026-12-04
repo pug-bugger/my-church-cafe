@@ -34,8 +34,15 @@ const MIN_BOARD_HEIGHT_PX = 320;
  */
 const MIN_LABEL_FONT_PX = 20;
 const LABEL_FONT_STEP_PX = 2;
-/** Space between labels, relative to their size so it scales with them. */
-const LABEL_GAP_EM = 0.2;
+/**
+ * Space between labels, relative to their size so it scales with them. The
+ * labels carry a 1.2 line height of their own — a label is clipped to its box
+ * for the ellipsis, and a tighter box would cut the tail off a "g" or the dot
+ * off an "ė" — so they need no further gap.
+ */
+const LABEL_GAP_EM = 0;
+/** Space between the two columns, likewise. */
+const COLUMN_GAP_EM = 0.3;
 
 function orderLabel(order: ServerOrder): string {
   return order.customer_name?.trim() || String(order.order_number ?? order.id);
@@ -51,14 +58,26 @@ function byAge(a: ServerOrder, b: ServerOrder): number {
 /**
  * Order labels are the whole point of this screen — a guest reads them from
  * across the room. Names and numbers share one size, set on the list.
+ *
+ * A label never wraps: "Anna K." broken over two lines reads as two names, the
+ * initial looking like someone else's. The list shrinks the type instead, and
+ * only a name too long even at the smallest size is cut short with an ellipsis.
  */
-function BoardLabel({ label, onDark }: { label: string; onDark?: boolean }) {
+function BoardLabel({
+  label,
+  onDark,
+  muted,
+}: {
+  label: string;
+  onDark?: boolean;
+  muted?: boolean;
+}) {
   return (
     <span
-      data-board-label
       className={cn(
-        "enter font-extrabold leading-none tracking-[-0.03em]",
+        "enter max-w-full overflow-hidden text-ellipsis whitespace-nowrap font-extrabold leading-[1.2] tracking-[-0.03em]",
         onDark ? "text-primary-foreground" : "text-foreground",
+        muted && "opacity-60",
       )}
     >
       {label}
@@ -66,23 +85,12 @@ function BoardLabel({ label, onDark }: { label: string; onDark?: boolean }) {
   );
 }
 
-/** How many labels, from `start`, stack into one column of `budget` px. */
-function fillColumn(
-  heights: number[],
-  start: number,
-  budget: number,
-  gap: number,
-): number {
-  let used = 0;
-  let count = 0;
-  for (let i = start; i < heights.length; i += 1) {
-    const next = count === 0 ? heights[i] : used + gap + heights[i];
-    if (next > budget) break;
-    used = next;
-    count += 1;
-  }
-  return count;
-}
+type Layout = {
+  /** How many orders, oldest first, are on the board. */
+  visible: number;
+  /** How many of those go in the first column. */
+  split: number;
+};
 
 /**
  * Lays the labels out top to bottom in a first column, and only once that
@@ -90,9 +98,11 @@ function fillColumn(
  * `bounded` height (the side-by-side board) "room" is the list's own height;
  * on a phone the boards stack and grow, so the labels simply split in half.
  *
- * The type shrinks only when it must: when a label is wider than its column,
- * or when two full columns still can't hold every order. If even the smallest
- * size can't, both columns run equally long and the list scrolls.
+ * The type shrinks only when it must: when the widest label is wider than a
+ * column, or when two full columns still can't hold every order. If even the
+ * smallest size can't hold them all, the board shows the oldest ones — the
+ * people who have waited longest and should collect first — and a "+N more"
+ * line, never a list that scrolls out of sight on a TV nobody can scroll.
  */
 function LabelColumns({
   orders,
@@ -103,52 +113,72 @@ function LabelColumns({
   bounded: boolean;
   onDark?: boolean;
 }) {
+  const { t } = useTranslation();
   const listRef = useRef<HTMLDivElement>(null);
+  const rulerRef = useRef<HTMLDivElement>(null);
   const half = Math.ceil(orders.length / 2);
-  const [split, setSplit] = useState(half);
+  const [layout, setLayout] = useState<Layout>({
+    visible: orders.length,
+    split: half,
+  });
   const labelsKey = orders.map((o) => `${o.id}:${orderLabel(o)}`).join("|");
 
   useLayoutEffect(() => {
     const list = listRef.current;
-    if (!list) return;
+    const ruler = rulerRef.current;
+    if (!list || !ruler) return;
     let cancelled = false;
 
     const fit = () => {
       if (cancelled) return;
-      // Both columns are the same width, so a label is the same size in either
-      // and DOM order is the orders' order — the split never changes a size.
-      const labels = Array.from(
-        list.querySelectorAll<HTMLElement>("[data-board-label]"),
-      );
-      const firstColumn = list.firstElementChild as HTMLElement | null;
-      const columnWidth = firstColumn?.clientWidth ?? list.clientWidth;
-      const budget = bounded ? list.clientHeight : Infinity;
+      // Every label is measured on a hidden ruler at its natural width, so
+      // the fit doesn't depend on which labels happen to be on screen.
+      const labels = Array.from(ruler.children) as HTMLElement[];
       const count = labels.length;
       const halfway = Math.ceil(count / 2);
+      if (count === 0) return;
 
-      const place = (size: number) => {
-        if (labels.some((label) => label.offsetWidth > columnWidth + 0.5)) {
-          return { fits: false, split: halfway };
+      const measure = (size: number) => {
+        const columnGap = size * COLUMN_GAP_EM;
+        const columnWidth = (list.clientWidth - columnGap) / 2;
+        const widest = Math.max(...labels.map((label) => label.offsetWidth));
+        const tooWide = widest > columnWidth + 0.5;
+        if (!bounded) {
+          return { fits: !tooWide, layout: { visible: count, split: halfway } };
         }
-        if (!bounded) return { fits: true, split: halfway };
-        const heights = labels.map((label) => label.offsetHeight);
+        const rowHeight = labels[0].offsetHeight;
         const gap = size * LABEL_GAP_EM;
-        const first = fillColumn(heights, 0, budget, gap);
-        const second = fillColumn(heights, first, budget, gap);
-        return first + second >= count
-          ? { fits: true, split: first }
-          : { fits: false, split: Math.max(first, halfway) };
+        const perColumn = Math.max(
+          1,
+          Math.floor((list.clientHeight + gap) / (rowHeight + gap)),
+        );
+        if (perColumn * 2 >= count) {
+          return {
+            fits: !tooWide,
+            layout: { visible: count, split: Math.min(perColumn, count) },
+          };
+        }
+        // Too many: keep the last slot of the second column for "+N more".
+        return {
+          fits: false,
+          layout: { visible: perColumn * 2 - 1, split: perColumn },
+        };
       };
 
       list.style.fontSize = "";
       let size = parseFloat(getComputedStyle(list).fontSize);
-      let layout = place(size);
-      while (!layout.fits && size > MIN_LABEL_FONT_PX) {
+      let result = measure(size);
+      while (!result.fits && size > MIN_LABEL_FONT_PX) {
         size = Math.max(MIN_LABEL_FONT_PX, size - LABEL_FONT_STEP_PX);
         list.style.fontSize = `${size}px`;
-        layout = place(size);
+        result = measure(size);
       }
-      setSplit(layout.split);
+      setLayout((current) =>
+        current.visible === result.layout.visible &&
+        current.split === result.layout.split
+          ? current
+          : result.layout,
+      );
     };
 
     fit();
@@ -162,16 +192,20 @@ function LabelColumns({
     };
   }, [labelsKey, bounded]);
 
-  const columns = [orders.slice(0, split), orders.slice(split)];
+  const visible = Math.min(layout.visible, orders.length);
+  const hidden = orders.length - visible;
+  const shown = orders.slice(0, visible);
+  const columns = [shown.slice(0, layout.split), shown.slice(layout.split)];
 
   return (
     <div
       ref={listRef}
       className={cn(
-        "grid grid-cols-2 items-start gap-x-[0.3em]",
+        "relative grid grid-cols-2 items-start",
         "text-[clamp(2.5rem,min(7vw,12vh),14rem)]",
-        bounded && "min-h-0 flex-1 overflow-y-auto",
+        bounded && "min-h-0 flex-1 overflow-hidden",
       )}
+      style={{ columnGap: `${COLUMN_GAP_EM}em` }}
     >
       {columns.map((column, index) => (
         <div
@@ -186,8 +220,31 @@ function LabelColumns({
               onDark={onDark}
             />
           ))}
+          {index === columns.length - 1 && hidden > 0 && (
+            <BoardLabel
+              key="more"
+              label={t("orders.board.moreWaiting", { count: hidden })}
+              onDark={onDark}
+              muted
+            />
+          )}
         </div>
       ))}
+
+      <div
+        ref={rulerRef}
+        aria-hidden
+        className="pointer-events-none invisible absolute left-0 top-0 flex flex-col items-start"
+      >
+        {orders.map((order) => (
+          <span
+            key={order.id}
+            className="whitespace-nowrap font-extrabold leading-[1.2] tracking-[-0.03em]"
+          >
+            {orderLabel(order)}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

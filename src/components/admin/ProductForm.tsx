@@ -25,7 +25,7 @@ import { useAppStore } from "@/store";
 import { Drink, DrinkOption } from "@/types";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getApiBaseUrl } from "@/lib/api";
 import {
   definitionName,
   mapDefinitionToDrinkOption,
@@ -179,7 +179,7 @@ export function ProductForm({
     if (!apiUrl) return;
     // `force`: the module-scope cache can predate a category migration, and a
     // stale list makes saving into a newly seeded category fail.
-    fetchCategories(apiUrl, true)
+    fetchCategories(getApiBaseUrl(), true)
       .then((rows) => setDrinkSubtypes(getDrinkSubtypes(rows)))
       .catch(() => setDrinkSubtypes([]));
   }, [apiUrl]);
