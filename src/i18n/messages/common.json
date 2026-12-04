@@ -140,14 +140,14 @@
       "other": "{count} selected"
     },
     "lt": {
-      "one": "pasirinktas {count}",
-      "few": "pasirinkti {count}",
-      "other": "pasirinkta {count}"
+      "one": "{count} pasirinktas",
+      "few": "{count} pasirinkti",
+      "other": "{count} pasirinkta"
     },
     "ru": {
-      "one": "выбран {count}",
-      "few": "выбрано {count}",
-      "many": "выбрано {count}"
+      "one": "Выбрано: {count}",
+      "few": "Выбрано: {count}",
+      "many": "Выбрано: {count}"
     }
   },
   "itemCount": {

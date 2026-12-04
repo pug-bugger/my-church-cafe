@@ -294,7 +294,7 @@
     },
     "itemsSoldAll": {
       "en": "Items sold (all)",
-      "lt": "Parduota prekių (visos)",
+      "lt": "Parduota prekių (iš viso)",
       "ru": "Продано позиций (всего)"
     },
     "totalItems": {
@@ -368,7 +368,7 @@
   "range": {
     "allTime": {
       "en": "All time",
-      "lt": "Visas laikas",
+      "lt": "Per visą laiką",
       "ru": "За всё время"
     },
     "lastSunday": {
@@ -442,7 +442,7 @@
     },
     "joined": {
       "en": "Joined",
-      "lt": "Prisijungė",
+      "lt": "Užsiregistravo",
       "ru": "Зарегистрирован"
     },
     "loadDirectoryFailed": {
@@ -459,7 +459,7 @@
     },
     "body": {
       "en": "The menu and the pickup board are open to everyone. Sign in for your cafe card, so your order is linked to you and you get a notification when it's ready.",
-      "lt": "Meniu ir atsiėmimo ekranas prieinami visiems. Prisijunkite, kad gautumėte kavinės kortelę: užsakymas bus susietas su jumis, o kai jis bus paruoštas, gausite pranešimą.",
+      "lt": "Meniu ir atsiėmimo lenta prieinami visiems. Prisijunkite, kad gautumėte kavinės kortelę: užsakymas bus susietas su jumis, o kai jis bus paruoštas, gausite pranešimą.",
       "ru": "Меню и табло выдачи доступны всем. Войдите, чтобы получить карту кафе: заказ будет привязан к вам, а когда он будет готов, придёт уведомление."
     }
   }

@@ -42,9 +42,17 @@ function OrderHeadline({ order }: { order: ServerOrder }) {
   );
 }
 
-/** Desserts are handed over from the counter, not made on the bar. */
-function drinkItems(order: ServerOrder): ServerOrderItem[] {
-  return order.items.filter((item) => item.category_name !== "Dessert");
+/**
+ * The lines the bar makes. What is handed over at the counter as it is — set
+ * in Manage → Tickets, sent as `ready_to_serve` — stays off the card. A backend
+ * from before that setting doesn't send the flag; desserts were the rule then.
+ */
+function barItems(order: ServerOrder): ServerOrderItem[] {
+  return order.items.filter((item) =>
+    item.ready_to_serve === undefined
+      ? item.category_name !== "Dessert"
+      : !item.ready_to_serve
+  );
 }
 
 type OrderCardProps = {
@@ -68,7 +76,7 @@ function OrderCard({
   removingKey,
   t,
 }: OrderCardProps) {
-  const items = drinkItems(order);
+  const items = barItems(order);
   return (
     <article className="enter rounded-card border border-line bg-surface p-[18px] shadow-card">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -123,7 +131,9 @@ function OrderCard({
         })}
         {items.length === 0 && (
           <li className="text-sm text-muted-foreground">
-            {t("orders.queue.noItems")}
+            {order.items.length > 0
+              ? t("orders.queue.nothingToMake")
+              : t("orders.queue.noItems")}
           </li>
         )}
       </ul>

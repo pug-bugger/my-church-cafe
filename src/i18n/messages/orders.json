@@ -34,8 +34,8 @@
     },
     "nothingWaiting": {
       "en": "Nothing waiting. New orders slide in here.",
-      "lt": "Nieko nelaukia. Nauji užsakymai atsiras čia.",
-      "ru": "Ничего не ждёт. Новые заказы появятся здесь."
+      "lt": "Eilė tuščia. Nauji užsakymai atsiras čia.",
+      "ru": "Очередь пуста. Новые заказы появятся здесь."
     },
     "readyAwaitingPickup": {
       "en": "Ready · awaiting pickup",
@@ -44,7 +44,7 @@
     },
     "nothingOnCounter": {
       "en": "Nothing waiting on the counter.",
-      "lt": "Ant baro nieko nelaukia.",
+      "lt": "Prie prekystalio nieko nelaukia.",
       "ru": "На стойке ничего не ждёт."
     },
     "handoverTooltip": {
@@ -71,6 +71,11 @@
       "en": "No items",
       "lt": "Prekių nėra",
       "ru": "Нет позиций"
+    },
+    "nothingToMake": {
+      "en": "Nothing to make — hand over at the counter",
+      "lt": "Gaminti nieko nereikia – paduokite prie prekystalio",
+      "ru": "Готовить нечего — отдайте у стойки"
     },
     "itemFallback": {
       "en": "Item",
@@ -104,8 +109,8 @@
     },
     "removeItemBody": {
       "en": "\"{name}\" comes off the order and the total is worked out again. Removing the last item cancels the order.",
-      "lt": "„{name}“ bus pašalinta iš užsakymo, o suma perskaičiuota. Pašalinus paskutinę prekę, užsakymas atšaukiamas.",
-      "ru": "«{name}» будет убрана из заказа, сумма пересчитается. Если убрать последнюю позицию, заказ отменяется."
+      "lt": "Prekė „{name}“ bus pašalinta iš užsakymo, o suma perskaičiuota. Pašalinus paskutinę prekę, užsakymas atšaukiamas.",
+      "ru": "Позиция «{name}» будет убрана из заказа, а сумма пересчитана. Если убрать последнюю позицию, заказ отменяется."
     },
     "editOrder": {
       "en": "Edit order",
@@ -119,8 +124,8 @@
     },
     "editReplaceBody": {
       "en": "The terminal already holds an unsent order. Editing {name} will discard it.",
-      "lt": "Terminale jau yra neišsiųstas užsakymas. Redaguojant {name} jis bus išmestas.",
-      "ru": "В терминале уже собран неотправленный заказ. При изменении {name} он будет удалён."
+      "lt": "Terminale jau yra neišsiųstas užsakymas. Jei redaguosite užsakymą {name}, jis bus išmestas.",
+      "ru": "В терминале уже собран неотправленный заказ. Если изменить заказ {name}, он будет удалён."
     },
     "editReplaceConfirm": {
       "en": "Discard and edit",

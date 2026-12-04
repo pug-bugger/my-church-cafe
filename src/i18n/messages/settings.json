@@ -35,7 +35,7 @@
       "label": { "en": "Sage", "lt": "Šalavijas", "ru": "Шалфей" },
       "description": {
         "en": "Warm off-white with a sage green accent",
-        "lt": "Šiltas balkšvas tonas su šalaviniu žaliu akcentu",
+        "lt": "Šiltas balkšvas tonas su šalavijų žalumo akcentu",
         "ru": "Тёплый белый с шалфейно-зелёным акцентом"
       }
     },
@@ -51,7 +51,7 @@
       "label": { "en": "Stone", "lt": "Akmuo", "ru": "Камень" },
       "description": {
         "en": "Warm greige with a muted plum accent",
-        "lt": "Šiltas pilkai smėlinis su prigesintu slyvų akcentu",
+        "lt": "Šiltas pilkai smėlinis su prigesintu slyviniu akcentu",
         "ru": "Тёплый серо-бежевый с приглушённым сливовым акцентом"
       }
     },
@@ -81,11 +81,11 @@
     }
   },
   "productLanguage": {
-    "title": { "en": "Product names", "lt": "Produktų pavadinimai", "ru": "Названия продуктов" },
+    "title": { "en": "Product names", "lt": "Prekių pavadinimai", "ru": "Названия товаров" },
     "hint": {
       "en": "Choose which language product names appear in on the menu and terminal.",
-      "lt": "Pasirinkite, kuria kalba rodomi produktų pavadinimai meniu ir terminale.",
-      "ru": "Выберите, на каком языке отображаются названия продуктов в меню и терминале."
+      "lt": "Pasirinkite, kuria kalba rodomi prekių pavadinimai meniu ir terminale.",
+      "ru": "Выберите, на каком языке показываются названия товаров в меню и терминале."
     },
     "primaryLabel": { "en": "Primary language", "lt": "Pagrindinė kalba", "ru": "Основной язык" },
     "secondaryLabel": { "en": "Also show in", "lt": "Taip pat rodyti", "ru": "Также показывать на" },
@@ -156,13 +156,13 @@
       "step3": {
         "en": "Has its IP address changed? Print a self-test page to check, and confirm it matches PRINTER_HOST{current}.",
         "lt": "Gal pasikeitė jo IP adresas? Atspausdinkite savitikros lapą ir patikrinkite, ar jis atitinka PRINTER_HOST{current}.",
-        "ru": "Не изменился ли его IP-адрес? Напечатайте страницу самотестирования и сверьте её с PRINTER_HOST{current}."
+        "ru": "Не изменился ли его IP-адрес? Напечатайте страницу самотестирования и проверьте, совпадает ли адрес с PRINTER_HOST{current}."
       },
       "currentHost": { "en": " (currently {host})", "lt": " (dabar {host})", "ru": " (сейчас {host})" },
       "step4": {
         "en": "Can the server reach it? Try: ping {host}",
         "lt": "Ar serveris jį pasiekia? Pabandykite: ping {host}",
-        "ru": "Сервер до него достаёт? Попробуйте: ping {host}"
+        "ru": "Доступен ли он с сервера? Попробуйте: ping {host}"
       },
       "step5": {
         "en": "Is TCP port {port} open (not blocked by a firewall or AP isolation)?",
@@ -182,7 +182,7 @@
     },
     "offline": {
       "en": "Offline — orders refresh on a timer",
-      "lt": "Neprisijungta — užsakymai atnaujinami periodiškai",
+      "lt": "Be ryšio — užsakymai atnaujinami periodiškai",
       "ru": "Не в сети — заказы обновляются по таймеру"
     }
   }

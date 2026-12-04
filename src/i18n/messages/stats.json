@@ -4,7 +4,7 @@
     "today": { "en": "Today", "lt": "Šiandien", "ru": "Сегодня" },
     "7d": { "en": "7 days", "lt": "7 dienos", "ru": "7 дней" },
     "30d": { "en": "30 days", "lt": "30 dienų", "ru": "30 дней" },
-    "all": { "en": "All time", "lt": "Visas laikas", "ru": "За всё время" }
+    "all": { "en": "All time", "lt": "Per visą laiką", "ru": "За всё время" }
   },
   "noOrdersYet": { "en": "No orders yet", "lt": "Užsakymų dar nėra", "ru": "Заказов пока нет" },
   "noOrdersYetMessage": {
@@ -47,7 +47,7 @@
   "ordersByHour": { "en": "Orders by hour of day", "lt": "Užsakymai pagal paros valandą", "ru": "Заказы по часам" },
   "peakServiceAround": {
     "en": "Peak service around {hour}",
-    "lt": "Įtempčiausia apie {hour}",
+    "lt": "Daugiausia užsakymų apie {hour}",
     "ru": "Пик обслуживания около {hour}"
   },
   "bestSellers": { "en": "Best sellers", "lt": "Geriausiai parduodama", "ru": "Лидеры продаж" },
@@ -61,7 +61,7 @@
   "everyOrderInRange": {
     "en": "Every order in the range",
     "lt": "Visi intervalo užsakymai",
-    "ru": "Все заказы диапазона"
+    "ru": "Все заказы за период"
   },
   "noOrdersShort": { "en": "no orders", "lt": "užsakymų nėra", "ru": "нет заказов" },
   "unknownItem": { "en": "Unknown item", "lt": "Nežinoma prekė", "ru": "Неизвестная позиция" }
