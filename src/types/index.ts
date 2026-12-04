@@ -106,6 +106,11 @@ export type ServerOrderItem = {
   category_name?: string | null;
   product_item_options?: ServerOrderItemOption[];
   comment?: string | null;
+  /**
+   * Handed over at the counter, not made on the bar (Manage → Tickets).
+   * Absent from a backend older than that setting.
+   */
+  ready_to_serve?: boolean;
 };
 
 /** User row from `/api/users` or `/api/users/me` */

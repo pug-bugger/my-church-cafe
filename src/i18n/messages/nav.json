@@ -8,7 +8,7 @@
   "profile": { "en": "Profile", "lt": "Profilis", "ru": "Профиль" },
   "account": { "en": "Account", "lt": "Paskyra", "ru": "Аккаунт" },
   "live": { "en": "Live", "lt": "Tiesiogiai", "ru": "Онлайн" },
-  "offline": { "en": "Offline", "lt": "Neprisijungta", "ru": "Не в сети" },
+  "offline": { "en": "Offline", "lt": "Be ryšio", "ru": "Не в сети" },
   "liveTooltip": {
     "en": "Live connection to the order server",
     "lt": "Tiesioginis ryšys su užsakymų serveriu",

@@ -17,10 +17,10 @@
     "otherDrinks": { "en": "Other drinks", "lt": "Kiti gėrimai", "ru": "Другие напитки" }
   },
   "uncategorized": { "en": "Uncategorized", "lt": "Be kategorijos", "ru": "Без категории" },
-  "noOptions": { "en": "no options", "lt": "be pasirinkimų", "ru": "без опций" },
+  "noOptions": { "en": "no options", "lt": "be opcijų", "ru": "без опций" },
   "optionCount": {
     "en": { "one": "{count} option", "other": "{count} options" },
-    "lt": { "one": "{count} pasirinkimas", "few": "{count} pasirinkimai", "other": "{count} pasirinkimų" },
+    "lt": { "one": "{count} opcija", "few": "{count} opcijos", "other": "{count} opcijų" },
     "ru": { "one": "{count} опция", "few": "{count} опции", "many": "{count} опций" }
   }
 }

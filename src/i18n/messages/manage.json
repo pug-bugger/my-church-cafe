@@ -21,9 +21,19 @@
       "ru": "Опции"
     },
     "optionsTip": {
-      "en": "Reusable questions like Milk or Take away",
-      "lt": "Pakartotinai naudojami klausimai, pvz., Pienas ar Išsinešti",
-      "ru": "Повторно используемые вопросы: молоко, с собой и т. п."
+      "en": "Reusable choices like Milk or Take away",
+      "lt": "Bendros opcijos, pvz., Pienas ar Išsinešti",
+      "ru": "Общие опции, например «Молоко» или «С собой»"
+    },
+    "tickets": {
+      "en": "Tickets",
+      "lt": "Čekiai",
+      "ru": "Чеки"
+    },
+    "ticketsTip": {
+      "en": "What the barista's printed ticket shows",
+      "lt": "Ką rodo baristai spausdinamas čekis",
+      "ru": "Что печатается в чеке для баристы"
     },
     "users": {
       "en": "People",
@@ -392,7 +402,7 @@
     },
     "optionsHint": {
       "en": "Create reusable options in the catalog above, then tick the ones this drink should offer.",
-      "lt": "Sukurkite pakartotinai naudojamas opcijas kataloge, tada pažymėkite tas, kurias turi turėti šis gėrimas.",
+      "lt": "Sukurkite pakartotinai naudojamas opcijas kataloge, tada pažymėkite tas, kurias turi siūlyti šis gėrimas.",
       "ru": "Создайте повторно используемые опции в каталоге, затем отметьте нужные этому напитку."
     },
     "optionsUnavailable": {
@@ -452,9 +462,9 @@
       "ru": "Позиция обновлена"
     },
     "itemCreated": {
-      "en": "{category} created",
-      "lt": "{category} sukurta",
-      "ru": "{category} создано"
+      "en": "Created: {category}",
+      "lt": "Sukurta: {category}",
+      "ru": "Создано: {category}"
     },
     "invalidPrice": {
       "en": "Invalid price",
@@ -473,7 +483,7 @@
     },
     "nameRequired": {
       "en": "Name is required",
-      "lt": "Vardas yra būtinas",
+      "lt": "Pavadinimas yra būtinas",
       "ru": "Название обязательно"
     },
     "priceRequired": {
@@ -553,8 +563,8 @@
     },
     "translationHint": {
       "en": "Optional — shown when a device's product language is set to this.",
-      "lt": "Neprivaloma — rodoma, kai įrenginio produktų kalba nustatyta šia kalba.",
-      "ru": "Необязательно — показывается, когда язык продуктов устройства установлен на этот."
+      "lt": "Neprivaloma — rodoma, kai įrenginio prekių kalba nustatyta šia kalba.",
+      "ru": "Необязательно — показывается, когда на устройстве выбран этот язык товаров."
     },
     "pricePlaceholder": {
       "en": "2.50",
@@ -572,9 +582,9 @@
       "ru": "Опции этого напитка"
     },
     "optionsOfferedHint": {
-      "en": "Reusable questions from the Options tab. Tick the ones to ask at the terminal.",
-      "lt": "Pakartotinai naudojami klausimai iš skilties Opcijos. Pažymėkite tuos, kurių klausti terminale.",
-      "ru": "Повторно используемые вопросы из раздела «Опции». Отметьте те, что задавать в терминале."
+      "en": "Reusable options from the Options tab. Tick the ones to offer at the terminal.",
+      "lt": "Bendros opcijos iš skilties Opcijos. Pažymėkite tas, kurias reikia siūlyti terminale.",
+      "ru": "Общие опции из раздела «Опции». Отметьте те, которые нужно предлагать в терминале."
     },
     "noCatalogOptionsShort": {
       "en": "No options in the catalog yet.",
@@ -604,9 +614,9 @@
       "ru": "Опции"
     },
     "subtitle": {
-      "en": "An option is a question the barista answers when adding a drink — a toggle like Take away, or a picklist like Milk. Build it once here, then tick it on any product.",
-      "lt": "Opcija — tai klausimas, į kurį baristas atsako pridėdamas gėrimą: perjungiklis, pvz., Išsinešti, arba sąrašas, pvz., Pienas. Sukurkite ją čia vieną kartą ir pažymėkite bet kuriai prekei.",
-      "ru": "Опция — это вопрос, на который бариста отвечает при добавлении напитка: переключатель («с собой») или список («молоко»). Создайте её здесь один раз и отмечайте у любого товара."
+      "en": "An option is a choice the barista makes when adding a drink — a toggle like Take away, or a picklist like Milk. Build it once here, then tick it on any product.",
+      "lt": "Opcija – tai pasirinkimas, kurį barista nurodo pridėdamas gėrimą: jungiklis, pvz., Išsinešti, arba sąrašas, pvz., Pienas. Sukurkite ją čia vieną kartą ir priskirkite bet kuriai prekei.",
+      "ru": "Опция — это выбор, который бариста делает при добавлении напитка: переключатель («С собой») или список («Молоко»). Создайте её здесь один раз и назначайте любому товару."
     },
     "unavailable": {
       "en": "Set NEXT_PUBLIC_API_URL to manage catalog options.",
@@ -621,7 +631,7 @@
     "labelPlaceholder": {
       "en": "e.g. Take away, Milk",
       "lt": "pvz., Išsinešti, Pienas",
-      "ru": "напр., с собой, молоко"
+      "ru": "напр., С собой, Молоко"
     },
     "type": {
       "en": "Type",
@@ -804,9 +814,9 @@
       "ru": "Опций пока нет"
     },
     "noneYetHint": {
-      "en": "Create one, then tick it on the drinks that should ask it.",
-      "lt": "Sukurkite vieną ir pažymėkite ją gėrimams, kurie turi jos klausti.",
-      "ru": "Создайте одну и отметьте её у напитков, которые должны её спрашивать."
+      "en": "Create one, then tick it on the drinks that should offer it.",
+      "lt": "Sukurkite opciją ir priskirkite ją gėrimams, kuriems ji reikalinga.",
+      "ru": "Создайте опцию и назначьте её напиткам, которым она нужна."
     },
     "newOption": {
       "en": "New option",
@@ -814,9 +824,9 @@
       "ru": "Новая опция"
     },
     "newOptionSubtitle": {
-      "en": "A question drinks can ask",
-      "lt": "Klausimas, kurio gali klausti gėrimai",
-      "ru": "Вопрос, который могут задавать напитки"
+      "en": "A choice you can offer on drinks",
+      "lt": "Pasirinkimas, kurį galima pasiūlyti gėrimams",
+      "ru": "Выбор, который можно предложить для напитков"
     },
     "namePlaceholder": {
       "en": "Milk",
@@ -829,9 +839,9 @@
       "ru": "Для списка варианты добавляются потом."
     },
     "checkboxExtraHint": {
-      "en": "Added to the price of every drink that asks this and is answered Yes.",
-      "lt": "Pridedama prie kiekvieno gėrimo kainos, kai į šį klausimą atsakoma Taip.",
-      "ru": "Добавляется к цене каждого напитка, где на этот вопрос ответили «Да»."
+      "en": "Added to a drink's price whenever this option is ticked.",
+      "lt": "Pridedama prie gėrimo kainos, kai ši opcija pažymėta.",
+      "ru": "Добавляется к цене напитка, когда эта опция отмечена."
     },
     "editChoicesOf": {
       "en": "Edit the choices and prices of {name}",
@@ -899,9 +909,9 @@
       "ru": "Не удалось загрузить опции"
     },
     "deleteBodyMobile": {
-      "en": "Delete \"{name}\"? Drinks that ask it will stop asking.",
-      "lt": "Ištrinti „{name}“? Gėrimai, kurie jos klausia, nustos klausti.",
-      "ru": "Удалить «{name}»? Напитки, где она спрашивается, перестанут её спрашивать."
+      "en": "Delete \"{name}\"? It disappears from every drink that offers it.",
+      "lt": "Ištrinti „{name}“? Ji dings iš visų gėrimų, kuriems priskirta.",
+      "ru": "Удалить «{name}»? Она исчезнет из всех напитков, где используется."
     },
     "opensTicked": {
       "en": "Opens ticked",
@@ -909,9 +919,9 @@
       "ru": "Сразу отмечена"
     },
     "opensTickedHint": {
-      "en": "The terminal shows this question already answered Yes.",
-      "lt": "Terminale šis klausimas iš karto atsakytas „Taip“.",
-      "ru": "В терминале на этот вопрос сразу стоит ответ «Да»."
+      "en": "The terminal shows this option already ticked.",
+      "lt": "Terminale ši opcija iš karto pažymėta.",
+      "ru": "В терминале эта опция сразу отмечена."
     },
     "defaultChoice": {
       "en": "Default",
@@ -975,8 +985,8 @@
     },
     "translationsHint": {
       "en": "Orders keep the English name and the kitchen ticket always prints it. The translations are optional and shown on devices whose product language is set to them.",
-      "lt": "Užsakymuose išsaugomas angliškas pavadinimas, ir virtuvės čekyje visada spausdinamas jis. Vertimai neprivalomi — jie rodomi įrenginiuose, kurių produktų kalba nustatyta šia kalba.",
-      "ru": "В заказах сохраняется английское название, и на кухонном чеке всегда печатается оно. Переводы необязательны — они показываются на устройствах, где выбран этот язык продуктов."
+      "lt": "Užsakymuose išsaugomas angliškas pavadinimas, ir virtuvės čekyje visada spausdinamas jis. Vertimai neprivalomi — jie rodomi įrenginiuose, kurių prekių kalba nustatyta šia kalba.",
+      "ru": "В заказах сохраняется английское название, и на кухонном чеке всегда печатается оно. Переводы необязательны — они показываются на устройствах, где выбран этот язык товаров."
     },
     "renamed": {
       "en": "Renamed",
@@ -991,7 +1001,7 @@
       "ru": "Пользователи"
     },
     "subtitle": {
-      "en": "Admins can create, edit, and delete users. Personal staff can view the directory.",
+      "en": "Admins can create, edit, and delete users. Staff can view the list.",
       "lt": "Administratoriai gali kurti, redaguoti ir ištrinti naudotojus. Darbuotojai gali matyti sąrašą.",
       "ru": "Администраторы могут создавать, изменять и удалять пользователей. Сотрудники видят список."
     },
@@ -1071,7 +1081,7 @@
       "ru": "Удалить пользователя?"
     },
     "deleteBody": {
-      "en": "This removes {name} permanently. Orders history may still reference this user where applicable.",
+      "en": "This removes {name} permanently. Past orders may still show this user.",
       "lt": "Naudotojas {name} bus ištrintas negrįžtamai. Užsakymų istorijoje jis vis dar gali būti nurodytas.",
       "ru": "Пользователь {name} будет удалён навсегда. В истории заказов он может остаться упомянутым."
     },
@@ -1107,7 +1117,7 @@
     },
     "notSignedIn": {
       "en": "Not signed in",
-      "lt": "Neprisijungta",
+      "lt": "Neprisijungėte",
       "ru": "Вы не вошли"
     },
     "newPasswordOptional": {
@@ -1354,6 +1364,111 @@
       "en": "Orders",
       "lt": "Uzsakymai",
       "ru": "Zakazy"
+    }
+  },
+  "ticket": {
+    "title": {
+      "en": "Ticket printing",
+      "lt": "Čekių spausdinimas",
+      "ru": "Печать чеков"
+    },
+    "subtitle": {
+      "en": "Choose what the barista's printed ticket shows. Water, juice or cake can be handed over right away — the barista doesn't need to make them.",
+      "lt": "Pasirinkite, ką rodo baristai spausdinamas čekis. Vandenį, sultis ar pyragą galima paduoti iš karto – baristai jų gaminti nereikia.",
+      "ru": "Выберите, что печатается в чеке для баристы. Воду, сок или десерт можно отдать сразу — бариста не нужно их готовить."
+    },
+    "modeTitle": {
+      "en": "Ready-to-serve items on the ticket",
+      "lt": "Iš karto paduodamos prekės čekyje",
+      "ru": "Позиции, которые отдаются сразу"
+    },
+    "mode": {
+      "separate": {
+        "en": "Print them in a separate section",
+        "lt": "Spausdinti atskiroje dalyje",
+        "ru": "Печатать отдельным блоком"
+      },
+      "separateHint": {
+        "en": "The whole order prints. What the barista makes comes first, in large print; ready-to-serve items are listed below under their own heading.",
+        "lt": "Spausdinamas visas užsakymas. Tai, ką gamina barista, – viršuje stambiu šriftu, o iš karto paduodamos prekės – žemiau, po atskira antrašte.",
+        "ru": "Печатается весь заказ. То, что готовит бариста, — сверху крупным шрифтом, а то, что отдаётся сразу, — ниже, под отдельным заголовком."
+      },
+      "skip": {
+        "en": "Don't print them",
+        "lt": "Nespausdinti",
+        "ru": "Не печатать"
+      },
+      "skipHint": {
+        "en": "The ticket shows only what the barista makes. An order with nothing to make prints no ticket.",
+        "lt": "Čekyje – tik tai, ką gamina barista. Jei užsakyme nėra ko gaminti, čekis nespausdinamas.",
+        "ru": "В чеке только то, что готовит бариста. Если в заказе нечего готовить, чек не печатается."
+      }
+    },
+    "previewCaption": {
+      "en": "Sample ticket (tickets always print in English)",
+      "lt": "Čekio pavyzdys (čekiai visada spausdinami anglų kalba)",
+      "ru": "Пример чека (чеки всегда печатаются на английском)"
+    },
+    "readyTitle": {
+      "en": "Ready to serve — no preparation",
+      "lt": "Paduodama iš karto – gaminti nereikia",
+      "ru": "Отдаётся сразу — готовить не нужно"
+    },
+    "readyHint": {
+      "en": "Tick what is handed over as it is: a whole category, or single products.",
+      "lt": "Pažymėkite, kas paduodama taip, kaip yra: visą kategoriją arba atskiras prekes.",
+      "ru": "Отметьте то, что отдаётся как есть: целую категорию или отдельные товары."
+    },
+    "readyCount": {
+      "en": {
+        "one": "{count} product ready to serve",
+        "other": "{count} products ready to serve"
+      },
+      "lt": {
+        "one": "{count} prekė paduodama iš karto",
+        "few": "{count} prekės paduodamos iš karto",
+        "other": "{count} prekių paduodama iš karto"
+      },
+      "ru": {
+        "one": "{count} товар отдаётся сразу",
+        "few": "{count} товара отдаются сразу",
+        "many": "{count} товаров отдаются сразу"
+      }
+    },
+    "wholeCategory": {
+      "en": "Whole category",
+      "lt": "Visa kategorija",
+      "ru": "Вся категория"
+    },
+    "includedWithParent": {
+      "en": "The whole category above is ticked",
+      "lt": "Pažymėta visa aukštesnė kategorija",
+      "ru": "Отмечена вся категория выше"
+    },
+    "noProducts": {
+      "en": "No products yet. Add some under Products.",
+      "lt": "Prekių dar nėra. Pridėkite jų skiltyje Prekės.",
+      "ru": "Товаров пока нет. Добавьте их в разделе «Товары»."
+    },
+    "unsaved": {
+      "en": "Unsaved changes",
+      "lt": "Neišsaugoti pakeitimai",
+      "ru": "Несохранённые изменения"
+    },
+    "saved": {
+      "en": "Ticket settings saved",
+      "lt": "Čekių nustatymai išsaugoti",
+      "ru": "Настройки чеков сохранены"
+    },
+    "saveFailed": {
+      "en": "Could not save ticket settings",
+      "lt": "Nepavyko išsaugoti čekių nustatymų",
+      "ru": "Не удалось сохранить настройки чеков"
+    },
+    "loadFailed": {
+      "en": "Could not load ticket settings",
+      "lt": "Nepavyko įkelti čekių nustatymų",
+      "ru": "Не удалось загрузить настройки чеков"
     }
   }
 }

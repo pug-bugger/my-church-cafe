@@ -7,7 +7,7 @@
   "tagline2": {
     "en": "Daily Bread and Daily Brew",
     "lt": "Kasdienė duona ir kasdienė kava",
-    "ru": "Хлеб наш и кофе наш"
+    "ru": "Хлеб насущный и кофе насущный"
   },
   "tagline3": {
     "en": "Fellowship starts here — one cup at a time",
@@ -51,7 +51,7 @@
   },
   "notePlaceholder": {
     "en": "e.g. Any drink can be made with oat milk.",
-    "lt": "pvz. Bet kurį gėrimą galime paruošti su avižų pienu.",
+    "lt": "pvz., Bet kurį gėrimą galime paruošti su avižų pienu.",
     "ru": "напр. Любой напиток можно приготовить на овсяном молоке."
   },
   "noteSaved": {
@@ -62,7 +62,7 @@
   "soldOut": {
     "en": "sold out today",
     "lt": "šiandien išparduota",
-    "ru": "сегодня нет"
+    "ru": "на сегодня закончилось"
   },
   "columns": {
     "en": "Columns",

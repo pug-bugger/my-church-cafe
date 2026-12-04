@@ -20,10 +20,10 @@
     "lt": "Jūsų kortelės QR kodas",
     "ru": "QR-код вашей карты"
   },
-  "reset": { "en": "Reset code", "lt": "Atnaujinti kodą", "ru": "Сменить код" },
+  "reset": { "en": "Reset code", "lt": "Pakeisti kodą", "ru": "Сменить код" },
   "resetConfirmTitle": {
     "en": "Reset your card?",
-    "lt": "Atnaujinti kortelę?",
+    "lt": "Pakeisti kortelės kodą?",
     "ru": "Сменить код карты?"
   },
   "resetConfirmBody": {
@@ -33,7 +33,7 @@
   },
   "resetDone": {
     "en": "Your card has a new code",
-    "lt": "Jūsų kortelė turi naują kodą",
+    "lt": "Kortelei suteiktas naujas kodas",
     "ru": "У вашей карты новый код"
   },
   "orders": {
@@ -84,7 +84,7 @@
     },
     "channelName": {
       "en": "Order updates",
-      "lt": "Užsakymų naujienos",
+      "lt": "Užsakymų būsena",
       "ru": "Статус заказов"
     }
   }

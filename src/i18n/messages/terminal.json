@@ -6,7 +6,7 @@
   },
   "emptyHint": {
     "en": "Tap a drink to start. Options open in a sheet so you can confirm with one hand.",
-    "lt": "Pradėkite paspaudę gėrimą. Pasirinkimai atsidaro lange, kad patvirtintumėte viena ranka.",
+    "lt": "Pradėkite paspaudę gėrimą. Opcijos atsidaro atskirame lange, tad patvirtinti galima viena ranka.",
     "ru": "Нажмите на напиток, чтобы начать. Опции открываются панелью — подтвердить можно одной рукой."
   },
   "nothingOnSale": {
@@ -91,7 +91,7 @@
   },
   "basePlusOptions": {
     "en": "({price} + options)",
-    "lt": "({price} + pasirinkimai)",
+    "lt": "({price} + opcijos)",
     "ru": "({price} + опции)"
   },
   "closeWithoutAdding": {
@@ -130,8 +130,8 @@
     "ru": "Добавьте товары в разделе «Управление» или верните скрытый в меню."
   },
   "scanCustomer": { "en": "Scan customer card", "lt": "Nuskaityti kliento kortelę", "ru": "Сканировать карту клиента" },
-  "linkedCustomer": { "en": "Linked to {name}'s app", "lt": "Susieta su {name} programėle", "ru": "Привязано к приложению: {name}" },
-  "linkedCustomerHint": { "en": "They'll get a notification when it's ready.", "lt": "Gaus pranešimą, kai užsakymas bus paruoštas.", "ru": "Клиент получит уведомление, когда заказ будет готов." },
+  "linkedCustomer": { "en": "Linked to {name}'s app", "lt": "Susieta su kliento programėle: {name}", "ru": "Привязано к приложению: {name}" },
+  "linkedCustomerHint": { "en": "They'll get a notification when it's ready.", "lt": "Klientas gaus pranešimą, kai užsakymas bus paruoštas.", "ru": "Клиент получит уведомление, когда заказ будет готов." },
   "unlinkCustomer": { "en": "Unlink customer", "lt": "Atsieti klientą", "ru": "Отвязать клиента" },
   "productView": { "en": "Product layout", "lt": "Prekių išdėstymas", "ru": "Вид товаров" },
   "viewTiles": { "en": "Tiles", "lt": "Plytelės", "ru": "Плитки" },
@@ -188,7 +188,7 @@
   "soldOut": {
     "en": "Sold out today",
     "lt": "Šiandien išparduota",
-    "ru": "Сегодня нет"
+    "ru": "На сегодня закончилось"
   },
   "markSoldOut": {
     "en": "Sold out until tomorrow",
@@ -202,12 +202,12 @@
   },
   "markedSoldOut": {
     "en": "{name} is sold out until tomorrow",
-    "lt": "{name} išparduota iki rytojaus",
+    "lt": "„{name}“ – išparduota iki rytojaus",
     "ru": "{name} — нет в наличии до завтра"
   },
   "broughtBack": {
     "en": "{name} is back on sale",
-    "lt": "{name} vėl parduodama",
+    "lt": "„{name}“ – vėl parduodama",
     "ru": "{name} снова в продаже"
   },
   "openMenuBoard": {
@@ -217,12 +217,12 @@
   },
   "optionAvailability": {
     "en": "Sold-out options",
-    "lt": "Išparduoti pasirinkimai",
-    "ru": "Нет в наличии"
+    "lt": "Išparduotos opcijos",
+    "ru": "Закончившиеся опции"
   },
   "optionAvailabilityHint": {
     "en": "Tap a choice to mark it sold out until tomorrow, for every drink that offers it. Tap it again to bring it back.",
-    "lt": "Paspauskite pasirinkimą, kad jis būtų išparduotas iki rytojaus visuose gėrimuose. Paspauskite dar kartą, kad grąžintumėte.",
+    "lt": "Paspauskite variantą, kad pažymėtumėte jį išparduotu iki rytojaus visuose gėrimuose, kuriuose jis siūlomas. Paspauskite dar kartą, kad grąžintumėte.",
     "ru": "Нажмите на вариант, чтобы отметить его отсутствующим до завтра во всех напитках. Нажмите ещё раз, чтобы вернуть."
   },
   "choiceSoldOut": {
