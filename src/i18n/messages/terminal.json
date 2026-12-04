@@ -235,5 +235,25 @@
   "discardChanges": { "en": "Discard changes", "lt": "Atmesti pakeitimus", "ru": "Отменить изменения" },
   "saveChanges": { "en": "Save changes", "lt": "Išsaugoti pakeitimus", "ru": "Сохранить изменения" },
   "saving": { "en": "Saving…", "lt": "Saugoma…", "ru": "Сохранение…" },
-  "orderUpdated": { "en": "Order updated", "lt": "Užsakymas atnaujintas", "ru": "Заказ изменён" }
+  "orderUpdated": { "en": "Order updated", "lt": "Užsakymas atnaujintas", "ru": "Заказ изменён" },
+  "closingReminder": {
+    "title": { "en": "The café is closing", "lt": "Kavinė užsidaro", "ru": "Кафе закрывается" },
+    "body": { "en": "It's {time} — time to start wrapping up.", "lt": "Jau {time} — laikas pradėti baigti darbą.", "ru": "Уже {time} — пора закругляться." },
+    "ok": { "en": "OK", "lt": "Gerai", "ru": "Хорошо" },
+    "dismiss": { "en": "Close reminder", "lt": "Uždaryti priminimą", "ru": "Закрыть напоминание" }
+  },
+  "noNameConfirm": {
+    "title": { "en": "No customer name", "lt": "Nėra kliento vardo", "ru": "Нет имени клиента" },
+    "body": { "en": "This order has no name, so the board will show its number instead. Continue without a name?", "lt": "Šis užsakymas be vardo, todėl ekrane bus rodomas jo numeris. Tęsti be vardo?", "ru": "У заказа нет имени, поэтому на табло будет показан его номер. Продолжить без имени?" },
+    "continue": { "en": "Continue without a name", "lt": "Tęsti be vardo", "ru": "Продолжить без имени" },
+    "addName": { "en": "Add a name", "lt": "Įrašyti vardą", "ru": "Добавить имя" }
+  },
+  "removeName": {
+    "hint": { "en": "Hold a name to remove it", "lt": "Palaikykite vardą, kad jį pašalintumėte", "ru": "Удерживайте имя, чтобы удалить его" },
+    "title": { "en": "Remove “{name}”?", "lt": "Pašalinti „{name}“?", "ru": "Удалить «{name}»?" },
+    "body": { "en": "It won't be suggested any more. Past orders keep their name.", "lt": "Jis nebebus siūlomas. Ankstesni užsakymai išlaikys savo vardą.", "ru": "Его больше не будут предлагать. В прошлых заказах имя останется." },
+    "confirm": { "en": "Remove", "lt": "Pašalinti", "ru": "Удалить" },
+    "removed": { "en": "“{name}” removed", "lt": "„{name}“ pašalintas", "ru": "«{name}» удалено" },
+    "failed": { "en": "Couldn't remove the name", "lt": "Nepavyko pašalinti vardo", "ru": "Не удалось удалить имя" }
+  }
 }

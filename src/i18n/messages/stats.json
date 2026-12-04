@@ -4,7 +4,8 @@
     "today": { "en": "Today", "lt": "Šiandien", "ru": "Сегодня" },
     "7d": { "en": "7 days", "lt": "7 dienos", "ru": "7 дней" },
     "30d": { "en": "30 days", "lt": "30 dienų", "ru": "30 дней" },
-    "all": { "en": "All time", "lt": "Per visą laiką", "ru": "За всё время" }
+    "all": { "en": "All time", "lt": "Per visą laiką", "ru": "За всё время" },
+    "custom": { "en": "Pick dates", "lt": "Pasirinkti datas", "ru": "Выбрать даты" }
   },
   "noOrdersYet": { "en": "No orders yet", "lt": "Užsakymų dar nėra", "ru": "Заказов пока нет" },
   "noOrdersYetMessage": {
@@ -64,5 +65,15 @@
     "ru": "Все заказы за период"
   },
   "noOrdersShort": { "en": "no orders", "lt": "užsakymų nėra", "ru": "нет заказов" },
-  "unknownItem": { "en": "Unknown item", "lt": "Nežinoma prekė", "ru": "Неизвестная позиция" }
+  "unknownItem": { "en": "Unknown item", "lt": "Nežinoma prekė", "ru": "Неизвестная позиция" },
+  "pickDates": {
+    "title": { "en": "Pick dates", "lt": "Pasirinkite datas", "ru": "Выберите даты" },
+    "hint": { "en": "Tap one day, or a first and a last day for a range.", "lt": "Bakstelėkite vieną dieną arba pirmą ir paskutinę intervalo dienas.", "ru": "Нажмите на один день или на первый и последний день периода." },
+    "show": { "en": "Show", "lt": "Rodyti", "ru": "Показать" },
+    "previousMonth": { "en": "Previous month", "lt": "Ankstesnis mėnuo", "ru": "Предыдущий месяц" },
+    "nextMonth": { "en": "Next month", "lt": "Kitas mėnuo", "ru": "Следующий месяц" }
+  },
+  "optionChoices": { "en": "Option choices", "lt": "Pasirinktos opcijos", "ru": "Выбор опций" },
+  "optionChoicesHint": { "en": "Items per choice, cancelled orders excluded", "lt": "Prekių pagal pasirinkimą, atšaukti užsakymai neįskaičiuoti", "ru": "Позиций по выбору, без отменённых заказов" },
+  "noOptionData": { "en": "No options were chosen in this range.", "lt": "Šiame intervale opcijų nepasirinkta.", "ru": "В этом диапазоне опции не выбирались." }
 }

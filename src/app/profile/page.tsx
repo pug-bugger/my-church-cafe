@@ -116,9 +116,15 @@ function endOfToday(): Date {
   return d;
 }
 
+/**
+ * The local calendar day, as `<input type="date">` wants it. Not
+ * `toISOString()`: that is UTC, so in Lithuania (UTC+2/+3) local midnight
+ * showed as the day before and a picked day jumped back a day.
+ */
 function toDateInput(d: Date | null): string {
   if (!d) return "";
-  return d.toISOString().slice(0, 10);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 const PRESET_LABEL_KEYS: Record<Preset, MessageKey> = {
@@ -821,6 +827,8 @@ export default function ProfilePage() {
   const optionStats = useMemo(() => {
     const byDefinition = new Map<string, Map<string, number>>();
     for (const order of orders) {
+      // A cancelled order served nothing, so none of its milk was poured.
+      if (order.status === "cancelled") continue;
       const at = new Date(order.created_at);
       if (optionStatsRange.from && at < optionStatsRange.from) continue;
       if (optionStatsRange.to && at > optionStatsRange.to) continue;
@@ -839,7 +847,8 @@ export default function ProfilePage() {
                 : raw;
           if (!byDefinition.has(def)) byDefinition.set(def, new Map());
           const inner = byDefinition.get(def)!;
-          inner.set(val, (inner.get(val) ?? 0) + 1);
+          // Counted per item, not per line: two oat lattes used oat milk twice.
+          inner.set(val, (inner.get(val) ?? 0) + (Number(item.quantity) || 1));
         }
       }
     }

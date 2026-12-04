@@ -26,7 +26,36 @@ export class ApiError extends Error {
 export function getApiBaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_API_URL;
   if (!url) throw new ApiError(t("errors.apiNotConfigured"), 0);
-  return url.replace(/\/$/, "");
+  return sameSiteBase(url.replace(/\/$/, ""));
+}
+
+/**
+ * The site answers on both `pugbug.fun` and `www.pugbug.fun`, but the API's
+ * CORS allows only the configured origin — so a browser that remembered the
+ * `www` address had every request blocked and could not even sign in ("Failed
+ * to fetch"). nginx serves `/api` on every host name of the site, so when the
+ * page is the same site under another name, call the API on the page's own
+ * origin: same-origin needs no CORS at all. Any other origin (local dev on
+ * :3000 against :4000) is left as configured.
+ */
+function sameSiteBase(base: string): string {
+  if (typeof window === "undefined") return base;
+  try {
+    const api = new URL(base);
+    const page = window.location;
+    const bare = (host: string) => host.replace(/^www\./, "");
+    if (
+      api.origin !== page.origin &&
+      api.protocol === page.protocol &&
+      api.port === page.port &&
+      bare(api.hostname) === bare(page.hostname)
+    ) {
+      return page.origin;
+    }
+  } catch {
+    // An unparseable base is reported by the request itself.
+  }
+  return base;
 }
 
 export interface ApiFetchOptions {

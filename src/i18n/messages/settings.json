@@ -185,5 +185,14 @@
       "lt": "Be ryšio — užsakymai atnaujinami periodiškai",
       "ru": "Не в сети — заказы обновляются по таймеру"
     }
+  },
+  "textSize": {
+    "title": { "en": "Text size", "lt": "Teksto dydis", "ru": "Размер текста" },
+    "hint": { "en": "Saved on this device only. Makes the app's text bigger and easier to read.", "lt": "Išsaugoma tik šiame įrenginyje. Padidina programėlės tekstą, kad būtų lengviau skaityti.", "ru": "Сохраняется только на этом устройстве. Делает текст в приложении крупнее и удобнее для чтения." },
+    "standard": { "en": "Standard", "lt": "Įprastas", "ru": "Обычный" },
+    "large": { "en": "Large", "lt": "Didelis", "ru": "Крупный" },
+    "larger": { "en": "Larger", "lt": "Didesnis", "ru": "Крупнее" },
+    "largest": { "en": "Largest", "lt": "Didžiausias", "ru": "Самый крупный" },
+    "sample": { "en": "Flat white with oat milk", "lt": "Flat white su avižų pienu", "ru": "Флэт уайт на овсяном молоке" }
   }
 }
