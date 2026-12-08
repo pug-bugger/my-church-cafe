@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Ref } from "react";
 import { Input } from "@/components/ui/input";
 import { apiFetch } from "@/lib/api";
 import { getAuthToken } from "@/lib/auth";
@@ -56,9 +56,12 @@ function useNameSuggestions(query: string): string[] {
 export function CustomerNameInput({
   value,
   onChange,
+  inputRef,
 }: {
   value: string;
   onChange: (value: string) => void;
+  /** Lets the order panel put the cursor back here ("Add a name"). */
+  inputRef?: Ref<HTMLInputElement>;
 }) {
   const { t } = useTranslation();
   // Only what the barista typed drives the search, so picking a suggestion
@@ -75,6 +78,7 @@ export function CustomerNameInput({
   return (
     <div className="flex flex-col gap-2">
       <Input
+        ref={inputRef}
         placeholder={t("terminal.customerNamePlaceholder")}
         value={value}
         onChange={(e) => {

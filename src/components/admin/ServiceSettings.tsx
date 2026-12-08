@@ -63,28 +63,44 @@ export function ServiceSettings() {
     void load();
   }, [load]);
 
-  const addTime = () => {
+  const withTime = (d: Settings, time: string): Settings => ({
+    ...d,
+    closingReminders: [...new Set([...d.closingReminders, time])].sort(),
+  });
+
+  /** The typed time as canonical "HH:MM"; flags the field and answers null when it isn't one. */
+  const takeTyped = (): string | null => {
     const time = normalizeTime(typed);
-    if (!time) {
-      setTypedError(t("manage.service.invalidTime"));
-      return;
-    }
-    setDraft((d) => ({
-      ...d,
-      closingReminders: [...new Set([...d.closingReminders, time])].sort(),
-    }));
+    if (!time) setTypedError(t("manage.service.invalidTime"));
+    return time;
+  };
+
+  const addTime = () => {
+    const time = takeTyped();
+    if (!time) return;
+    setDraft((d) => withTime(d, time));
     setTyped("");
     setTypedError(null);
   };
 
   const save = async () => {
+    // A time still in the field counts — saving without pressing Add used to
+    // drop it silently, and the reload then showed the old list.
+    let body = draft;
+    if (typed.trim()) {
+      const time = takeTyped();
+      if (!time) return;
+      body = withTime(draft, time);
+    }
     setSaving(true);
     try {
       const next = await apiFetch<Settings>("/api/settings/service", {
         method: "PUT",
-        body: draft,
+        body,
         auth: true,
       });
+      setTyped("");
+      setTypedError(null);
       setSaved(next);
       setDraft(next);
       toast.success(t("manage.service.saved"));
@@ -95,7 +111,7 @@ export function ServiceSettings() {
     }
   };
 
-  const dirty = !same(saved, draft);
+  const dirty = !same(saved, draft) || Boolean(typed.trim());
   const minuteChoices = [...new Set([...MINUTE_CHOICES, draft.autoCompleteMinutes])].sort(
     (a, b) => a - b,
   );
@@ -219,7 +235,11 @@ export function ServiceSettings() {
           <button
             type="button"
             disabled={!dirty || saving}
-            onClick={() => setDraft(saved)}
+            onClick={() => {
+              setDraft(saved);
+              setTyped("");
+              setTypedError(null);
+            }}
             className="press min-h-[46px] rounded-ctl border border-line bg-surface px-5 text-[15px] font-semibold hover:bg-ink/5 disabled:opacity-50"
           >
             {t("common.cancel")}

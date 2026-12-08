@@ -2,7 +2,17 @@
 
 import { useAppStore } from "@/store";
 import { Input } from "@/components/ui/input";
-import { useEffect, useMemo, useState } from "react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Pencil, PencilLine, Trash2, X } from "lucide-react";
@@ -39,6 +49,11 @@ export function CurrentOrder() {
   const [customerName, setCustomerName] = useState("");
   /** The draft line open in the edit sheet, if any. */
   const [editingLineId, setEditingLineId] = useState<string | null>(null);
+  /** The "send without a name?" question is open. */
+  const [askNoName, setAskNoName] = useState(false);
+  /** Set when the barista chose to go ahead, so the name field isn't refocused. */
+  const continuingRef = useRef(false);
+  const nameInputRef = useRef<HTMLInputElement>(null);
 
   const apiUrl = useMemo(() => process.env.NEXT_PUBLIC_API_URL, []);
 
@@ -181,6 +196,21 @@ export function CurrentOrder() {
     }
   };
 
+  /**
+   * An order without a name shows only its number on the pickup board, which
+   * the customer can't match to themselves — so ask before sending (or saving)
+   * one, as the mobile terminal does.
+   */
+  const confirmAndSend = () => {
+    if (draftItems.length === 0 || isSubmitting) return;
+    if (customerName.trim()) {
+      void handleConfirmOrder();
+      return;
+    }
+    continuingRef.current = false;
+    setAskNoName(true);
+  };
+
   const isEmpty = draftItems.length === 0;
   const editingItem = editingLineId
     ? draftItems.find((item) => item.id === editingLineId) ?? null
@@ -289,7 +319,11 @@ export function CurrentOrder() {
       </div>
 
       <div className="flex flex-col gap-3 border-t border-line bg-surface-sunken px-5 pb-5 pt-4">
-        <CustomerNameInput value={customerName} onChange={setCustomerName} />
+        <CustomerNameInput
+          value={customerName}
+          onChange={setCustomerName}
+          inputRef={nameInputRef}
+        />
         <Input
           placeholder={t("terminal.noteForBarista")}
           value={orderComment}
@@ -324,7 +358,7 @@ export function CurrentOrder() {
           </button>
           <button
             type="button"
-            onClick={handleConfirmOrder}
+            onClick={confirmAndSend}
             disabled={isEmpty || isSubmitting}
             className="press min-h-14 flex-1 rounded-ctl bg-primary text-[17px] font-bold text-primary-foreground hover:bg-ac-dark disabled:pointer-events-none disabled:bg-ac-mid"
           >
@@ -344,6 +378,36 @@ export function CurrentOrder() {
         editing={editingItem}
         onClose={() => setEditingLineId(null)}
       />
+
+      <AlertDialog open={askNoName} onOpenChange={setAskNoName}>
+        <AlertDialogContent
+          onCloseAutoFocus={(e) => {
+            // "Add a name" (or Esc) lands the cursor in the name field rather
+            // than back on the send button.
+            if (continuingRef.current) return;
+            e.preventDefault();
+            nameInputRef.current?.focus();
+          }}
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("terminal.noNameConfirm.title")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("terminal.noNameConfirm.body")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("terminal.noNameConfirm.addName")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                continuingRef.current = true;
+                void handleConfirmOrder();
+              }}
+            >
+              {t("terminal.noNameConfirm.continue")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </aside>
   );
 }
