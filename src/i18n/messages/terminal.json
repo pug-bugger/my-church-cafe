@@ -244,9 +244,12 @@
   },
   "noNameConfirm": {
     "title": { "en": "No customer name", "lt": "Nėra kliento vardo", "ru": "Нет имени клиента" },
-    "body": { "en": "This order has no name, so the board will show its number instead. Continue without a name?", "lt": "Šis užsakymas be vardo, todėl ekrane bus rodomas jo numeris. Tęsti be vardo?", "ru": "У заказа нет имени, поэтому на табло будет показан его номер. Продолжить без имени?" },
+    "body": { "en": "The pickup board will show only the order number, so the customer may not spot it. Add a name to be sure.", "lt": "Atsiėmimo ekrane bus rodomas tik užsakymo numeris, todėl klientas gali jo nepastebėti. Geriau įrašykite vardą.", "ru": "На табло выдачи будет только номер заказа — клиент может его не заметить. Лучше добавьте имя." },
     "continue": { "en": "Continue without a name", "lt": "Tęsti be vardo", "ru": "Продолжить без имени" },
-    "addName": { "en": "Add a name", "lt": "Įrašyti vardą", "ru": "Добавить имя" }
+    "addName": { "en": "Add a name", "lt": "Įrašyti vardą", "ru": "Добавить имя" },
+    "sendAnyway": { "en": "Send to barista anyway", "lt": "Vis tiek siųsti baristai", "ru": "Всё равно отправить баристе" },
+    "saveAnyway": { "en": "Save without a name", "lt": "Išsaugoti be vardo", "ru": "Сохранить без имени" },
+    "missing": { "en": "No name", "lt": "Be vardo", "ru": "Без имени" }
   },
   "removeName": {
     "hint": { "en": "Hold a name to remove it", "lt": "Palaikykite vardą, kad jį pašalintumėte", "ru": "Удерживайте имя, чтобы удалить его" },

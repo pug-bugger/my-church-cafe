@@ -1,6 +1,6 @@
 {
   "name": "my-church-cafe",
-  "version": "1.19.1",
+  "version": "1.20.0",
   "private": true,
   "scripts": {
     "clean": "node scripts/clean-next.mjs",
