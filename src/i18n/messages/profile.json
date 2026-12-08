@@ -204,6 +204,81 @@
         "ru": "У этого аккаунта ещё нет пароля, поэтому Google — единственный способ входа, и его нельзя отключить."
       }
     },
+    "kreo": {
+      "title": {
+        "en": "Kreo profile",
+        "lt": "Kreo profilis",
+        "ru": "Профиль Kreo"
+      },
+      "hint": {
+        "en": "Your details from Kreo, the church's member directory. They are updated each time you open the app — to change them, edit them in Kreo.",
+        "lt": "Jūsų duomenys iš Kreo – bažnyčios narių sąrašo. Jie atnaujinami kaskart atidarius programėlę, o pakeisti juos galima Kreo sistemoje.",
+        "ru": "Ваши данные из Kreo — списка членов церкви. Они обновляются при каждом открытии приложения, а изменить их можно в Kreo."
+      },
+      "nameFromKreo": {
+        "en": "Your name comes from your Kreo profile.",
+        "lt": "Jūsų vardas paimtas iš Kreo profilio.",
+        "ru": "Ваше имя берётся из профиля Kreo."
+      },
+      "phone": {
+        "en": "Phone",
+        "lt": "Telefonas",
+        "ru": "Телефон"
+      },
+      "birthday": {
+        "en": "Birthday",
+        "lt": "Gimtadienis",
+        "ru": "День рождения"
+      },
+      "status": {
+        "en": "Status",
+        "lt": "Statusas",
+        "ru": "Статус"
+      },
+      "statusValue": {
+        "new": {
+          "en": "New",
+          "lt": "Naujas",
+          "ru": "Новый"
+        },
+        "parishioner": {
+          "en": "Parishioner",
+          "lt": "Parapijietis",
+          "ru": "Прихожанин"
+        },
+        "member": {
+          "en": "Member",
+          "lt": "Narys",
+          "ru": "Член церкви"
+        }
+      },
+      "teams": {
+        "en": "Teams",
+        "lt": "Komandos",
+        "ru": "Команды"
+      },
+      "teamCount": {
+        "en": {
+          "one": "{count} team",
+          "other": "{count} teams"
+        },
+        "lt": {
+          "one": "{count} komanda",
+          "few": "{count} komandos",
+          "other": "{count} komandų"
+        },
+        "ru": {
+          "one": "{count} команда",
+          "few": "{count} команды",
+          "many": "{count} команд"
+        }
+      },
+      "syncedAt": {
+        "en": "Updated {time}",
+        "lt": "Atnaujinta {time}",
+        "ru": "Обновлено {time}"
+      }
+    },
     "delete": {
       "title": {
         "en": "Delete account",

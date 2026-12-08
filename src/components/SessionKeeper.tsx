@@ -11,7 +11,9 @@ import {
   getAuthToken,
   getStoredUser,
   setAuthSession,
+  setStoredUser,
 } from "@/lib/auth";
+import { syncKreo } from "@/lib/kreo";
 import { SESSION_CHECK_INTERVAL_MS, sessionAction } from "@/lib/session";
 import { useAppStore } from "@/store";
 
@@ -74,6 +76,53 @@ export function SessionKeeper() {
       window.clearInterval(timer);
     };
   }, [router, t]);
+
+  // Kreo: re-read the profile whenever the app is opened, comes back into
+  // view, or someone signs in (see `lib/kreo`). The server throttles repeats,
+  // so a burst of these costs one call to Kreo.
+  useEffect(() => {
+    let lastToken: string | null = null;
+    let running = false;
+
+    const sync = async () => {
+      const token = getAuthToken();
+      if (!token || running) return;
+      running = true;
+      try {
+        const data = await syncKreo();
+        if (getAuthToken() !== token || !data.enabled) return;
+        const stored = getStoredUser<Record<string, unknown>>() ?? {};
+        const next = { ...stored, ...(data.user ?? {}), kreo: data.kreo };
+        // Writing fires AUTH_EVENT; skip it when nothing changed.
+        if (JSON.stringify(next) !== JSON.stringify(stored)) setStoredUser(next);
+      } catch {
+        // Offline, or a backend without Kreo: keep what was synced last.
+      } finally {
+        running = false;
+      }
+    };
+
+    // AUTH_EVENT also fires for our own `setStoredUser` — only a new token
+    // (a sign-in) is a reason to sync.
+    const onAuthChange = () => {
+      const token = getAuthToken();
+      if (token !== lastToken) {
+        lastToken = token;
+        if (token) void sync();
+      }
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void sync();
+    };
+
+    onAuthChange();
+    window.addEventListener(AUTH_EVENT, onAuthChange);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, onAuthChange);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
 
   // Whenever the session ends — timed out or signed out — drop what belonged to
   // it, so a half-built order never carries over to whoever signs in next.
