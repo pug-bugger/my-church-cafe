@@ -2,20 +2,11 @@
 
 import { useAppStore } from "@/store";
 import { Input } from "@/components/ui/input";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { ConfirmCard } from "@/components/ui/confirm-card";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Pencil, PencilLine, Trash2, X } from "lucide-react";
+import { Pencil, PencilLine, Send, Trash2, UserRoundX, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useTranslation } from "@/i18n";
 import { formatPrice } from "@/lib/format";
@@ -379,35 +370,59 @@ export function CurrentOrder() {
         onClose={() => setEditingLineId(null)}
       />
 
-      <AlertDialog open={askNoName} onOpenChange={setAskNoName}>
-        <AlertDialogContent
-          onCloseAutoFocus={(e) => {
-            // "Add a name" (or Esc) lands the cursor in the name field rather
-            // than back on the send button.
-            if (continuingRef.current) return;
-            e.preventDefault();
-            nameInputRef.current?.focus();
-          }}
-        >
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("terminal.noNameConfirm.title")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("terminal.noNameConfirm.body")}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t("terminal.noNameConfirm.addName")}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                continuingRef.current = true;
-                void handleConfirmOrder();
-              }}
-            >
-              {t("terminal.noNameConfirm.continue")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmCard
+        open={askNoName}
+        onOpenChange={setAskNoName}
+        tone="warn"
+        icon={<UserRoundX />}
+        title={t("terminal.noNameConfirm.title")}
+        description={t("terminal.noNameConfirm.body")}
+        // Going back for the name is the answer we want, so it leads.
+        primary={{
+          label: t("terminal.noNameConfirm.addName"),
+          icon: <PencilLine />,
+        }}
+        secondary={{
+          label: editingOrder
+            ? t("terminal.noNameConfirm.saveAnyway")
+            : t("terminal.noNameConfirm.sendAnyway"),
+          icon: <Send />,
+          onSelect: () => {
+            continuingRef.current = true;
+            void handleConfirmOrder();
+          },
+        }}
+        onCloseAutoFocus={(e) => {
+          // "Add a name" (or Esc) lands the cursor in the name field rather
+          // than back on the send button.
+          if (continuingRef.current) return;
+          e.preventDefault();
+          nameInputRef.current?.focus();
+        }}
+      >
+        {/* What is about to go out, with the empty name slot made visible. */}
+        <div className="flex items-center gap-3.5 rounded-ctl border border-line bg-surface-sunken px-4 py-3.5">
+          <div
+            aria-hidden
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-dashed border-warn/60 text-lg font-extrabold text-warn"
+          >
+            ?
+          </div>
+          <div className="min-w-0 flex-1 text-left">
+            <div className="truncate text-[15px] font-bold italic text-warn">
+              {editingOrder
+                ? `${editingOrder.title} · ${t("terminal.noNameConfirm.missing")}`
+                : t("terminal.noNameConfirm.missing")}
+            </div>
+            <div className="num text-[13px] text-muted-foreground">
+              {t("common.itemCount", { count: itemCount })}
+            </div>
+          </div>
+          <div className="num flex-none text-xl font-extrabold tracking-[-0.02em]">
+            {formatPrice(total)}
+          </div>
+        </div>
+      </ConfirmCard>
     </aside>
   );
 }
